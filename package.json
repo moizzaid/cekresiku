@@ -1,0 +1,18 @@
+{
+  "name": "cekkresiku-indonesia-parcel-tracking",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CekResiKu: Indonesian parcel tracking website (Lion Parcel, J&T Cargo, and 9 more couriers) with a zero-dependency Node backend and static site generator.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node src/site/build.mjs",
+    "dev": "node src/site/build.mjs && node src/server.mjs",
+    "start": "node src/server.mjs",
+    "probe": "node scripts/probe.mjs",
+    "test": "node --test",
+    "audit": "node scripts/audit.mjs"
+  }
+}

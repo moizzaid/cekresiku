@@ -1,0 +1,27 @@
+# Render Blueprint for CekResiKu (free web service, no credit card).
+# Secrets (APICO_API_KEY) are never stored here. Set them in the Render Dashboard.
+services:
+  - type: web
+    name: cekresiku
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: SITE_URL
+        value: https://cekresiku.onrender.com
+      # Public live tracking stays disabled until provider permission and real
+      # tracking tests are confirmed. Set to "true" only after that.
+      - key: TRACKING_ENABLED
+        value: "false"
+      # Secret: paste the api.co.id key in the Render Dashboard when prompted.
+      - key: APICO_API_KEY
+        sync: false
