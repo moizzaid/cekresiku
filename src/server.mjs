@@ -214,7 +214,8 @@ export function createServer() {
         }
         // Public live tracking stays off until provider permission and real tests are confirmed.
         if (String(process.env.TRACKING_ENABLED ?? "true").trim().toLowerCase() === "false") {
-          return sendJson(res, 503, {
+          // Expected test-stage state, not a server failure. HTTP 200 keeps the browser console clean.
+          return sendJson(res, 200, {
             ok: false,
             error: {
               code: "TRACKING_TEST_STAGE",
