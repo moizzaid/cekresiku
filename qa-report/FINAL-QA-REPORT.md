@@ -166,24 +166,13 @@ All fixes were committed, pushed, deployed to Railway, and copied to the GitHub 
 
 ## 17. Automatic deployment status
 
-**Not active yet — manual authorization required once.**
+**Source connected on 19 December 2026; push test in progress.**
 
-What is already done:
-- The Railway service source is set to `moizzaid/cekresiku`, branch `main`.
-- The deploy is verified with manual CLI upload: `railway up --service cekresiku -y -c`.
+- The Railway service source is now connected to `moizzaid/cekresiku`, branch `main`, with `railway service source connect --repo moizzaid/cekresiku --branch main --service cekresiku`.
+- Railway then built and deployed commit `1454a54` from GitHub (deployment `5e6e2c87-2402-43cb-8c7a-71ab5bba460d`, status SUCCESS).
+- A push to `main` is being used to confirm that a new commit deploys automatically.
 
-What blocked full automation:
-- Railway has no deployment trigger for the repo (`repoTriggers` is empty).
-- Creating one returned: "Cannot create deployment trigger for moizzaid/cekresiku because no one in the project has access to it".
-- Creating a Railway project token for GitHub Actions returned "Not Authorized".
-
-One-time steps for the account owner:
-1. Open https://railway.com and open the `cekresiku` project → service `cekresiku` → Settings → Source.
-2. Connect GitHub account `moizzaid` and give the Railway GitHub App access to the `moizzaid/cekresiku` repository.
-3. Select repository `moizzaid/cekresiku` and branch `main`. Railway then deploys every push to `main` automatically.
-4. Test with one push to `main` and check the deployment appears in Railway.
-
-Until then, deploy after any change with:
+Manual deploy command (only as a fallback):
 ```
 railway login
 railway up --service cekresiku -y -c
