@@ -1,0 +1,663 @@
+{
+  "results": [
+    {
+      "id": "NET-01",
+      "name": "Railway sitemap lists all pages on branded domain",
+      "method": "Fetch /sitemap.xml over HTTPS without cookies",
+      "expected": "28 URLs, all on https://cekresiku.up.railway.app",
+      "actual": "28 URLs, domain sample https://cekresiku.up.railway.app/",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "CRAWL-railway",
+      "name": "railway: all pages, links, assets return 200",
+      "method": "Fetch every sitemap page and every internal link/asset without browser cookies",
+      "expected": "All 200, title + one h1 + lang=id + self canonical",
+      "actual": "28 pages, 0 extra internal links, 5 assets; problems: none",
+      "status": "PASS",
+      "evidence": "qa-report/results.json crawl.railway",
+      "evidencePath": ""
+    },
+    {
+      "id": "BK-01",
+      "name": "GitHub Pages sitemap lists all pages on backup domain",
+      "method": "Fetch backup /sitemap.xml over HTTPS",
+      "expected": "28 URLs on https://moizzaid.github.io",
+      "actual": "28 URLs, sample https://moizzaid.github.io/",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "CRAWL-github-pages",
+      "name": "github-pages: all pages, links, assets return 200",
+      "method": "Fetch every sitemap page and every internal link/asset without browser cookies",
+      "expected": "All 200, title + one h1 + lang=id + self canonical",
+      "actual": "28 pages, 0 extra internal links, 5 assets; problems: none",
+      "status": "PASS",
+      "evidence": "qa-report/results.json crawl.github-pages",
+      "evidencePath": ""
+    },
+    {
+      "id": "LINK-EXT",
+      "name": "Official courier tracking links resolve",
+      "method": "Open each of the 11 official courier URLs in headless Chrome and record final URL, status, title",
+      "expected": "All 11 official links open real courier pages; automated 403 bot challenges noted",
+      "actual": "9/11 open in browser; broken: none; bot-protected: anteraja: 403 Access Denied | paxel: 403 Tunggu sebentar...",
+      "status": "PASS",
+      "evidence": "qa-report/external-links.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "LINK-EXT-BOT",
+      "name": "Automated reachability of AnterAja and Paxel official links",
+      "method": "Open in headless Chrome from a clean context",
+      "expected": "Page content loads without bot challenge",
+      "actual": "Could not verify automatically: AnterAja returns 403 \"Access Denied\" and Paxel returns 403 \"Tunggu sebentar...\" challenge to automated clients. Not evidence of a broken link; verify manually in a normal browser.",
+      "status": "NOT TESTED",
+      "evidence": "qa-report/external-links.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "FRESH-01",
+      "name": "Fresh browser session opens Railway home without login",
+      "method": "New headless Chrome context, no cookies or storage, open home",
+      "expected": "200 OK, Indonesian title, no login wall, HTTPS",
+      "actual": "200, title=\"Cek Resi Lion Parcel & J&T Cargo Online | CekResiKu\", lang=id, url=https://cekresiku.up.railway.app/",
+      "status": "PASS",
+      "evidence": "screenshot: main-desktop-1440.png",
+      "evidencePath": ""
+    },
+    {
+      "id": "PERF-COLD",
+      "name": "Railway home first (cold) load performance",
+      "method": "Chrome Navigation + Resource Timing on first fresh load right after deploy",
+      "expected": "First load completes under 4.5s with small page weight",
+      "actual": "TTFB 567ms, DOMContentLoaded 1112ms, load 1417ms, 5 requests, 108 KB",
+      "status": "PASS",
+      "evidence": "{\"ttfbMs\":567,\"domContentLoadedMs\":1112,\"loadMs\":1417,\"transferBytes\":110186,\"requests\":5}",
+      "evidencePath": ""
+    },
+    {
+      "id": "PERF-01",
+      "name": "Railway home warm page load performance",
+      "method": "Chrome Navigation + Resource Timing after one warm-up reload",
+      "expected": "DOMContentLoaded under 2.5s, total transferred under 500 KB",
+      "actual": "TTFB 374ms, DOMContentLoaded 449ms, load 493ms, 6 requests, 0 KB transferred",
+      "status": "PASS",
+      "evidence": "[{\"name\":\"fonts/plus-jakarta-sans-latin.woff2\",\"kb\":0,\"ms\":0},{\"name\":\"assets/styles.css?v=fdb84043a5\",\"kb\":0,\"ms\":0},{\"name\":\"assets/app.js?v=fdb84043a5\",\"kb\":0,\"ms\":0},{\"name\":\"img/hero-logistics.jpg\",\"kb\":0,\"ms\":0},{\"name\":\"img/favicon.svg\",\"kb\":0,\"ms\":2}]",
+      "evidencePath": ""
+    },
+    {
+      "id": "RESP-360",
+      "name": "Layout at 360px (mobile)",
+      "method": "Headless Chrome setViewportSize, measure scrollWidth and overflowing elements, screenshot",
+      "expected": "No horizontal overflow, content fits viewport, nav toggle visible on mobile / full nav on desktop",
+      "actual": "scrollWidth=360/360, overflowEls=0, toggle=true, nav=false",
+      "status": "PASS",
+      "evidence": "screenshot: main-mobile-360.png",
+      "evidencePath": ""
+    },
+    {
+      "id": "RESP-390",
+      "name": "Layout at 390px (mobile)",
+      "method": "Headless Chrome setViewportSize, measure scrollWidth and overflowing elements, screenshot",
+      "expected": "No horizontal overflow, content fits viewport, nav toggle visible on mobile / full nav on desktop",
+      "actual": "scrollWidth=390/390, overflowEls=0, toggle=true, nav=false",
+      "status": "PASS",
+      "evidence": "screenshot: main-mobile-390.png",
+      "evidencePath": ""
+    },
+    {
+      "id": "RESP-768",
+      "name": "Layout at 768px (tablet)",
+      "method": "Headless Chrome setViewportSize, measure scrollWidth and overflowing elements, screenshot",
+      "expected": "No horizontal overflow, content fits viewport, nav toggle visible on mobile / full nav on desktop",
+      "actual": "scrollWidth=768/768, overflowEls=0, toggle=true, nav=false",
+      "status": "PASS",
+      "evidence": "screenshot: main-tablet-768.png",
+      "evidencePath": ""
+    },
+    {
+      "id": "RESP-1024",
+      "name": "Layout at 1024px (laptop)",
+      "method": "Headless Chrome setViewportSize, measure scrollWidth and overflowing elements, screenshot",
+      "expected": "No horizontal overflow, content fits viewport, nav toggle visible on mobile / full nav on desktop",
+      "actual": "scrollWidth=1024/1024, overflowEls=0, toggle=false, nav=true",
+      "status": "PASS",
+      "evidence": "screenshot: main-laptop-1024.png",
+      "evidencePath": ""
+    },
+    {
+      "id": "RESP-1440",
+      "name": "Layout at 1440px (desktop)",
+      "method": "Headless Chrome setViewportSize, measure scrollWidth and overflowing elements, screenshot",
+      "expected": "No horizontal overflow, content fits viewport, nav toggle visible on mobile / full nav on desktop",
+      "actual": "scrollWidth=1440/1440, overflowEls=0, toggle=false, nav=true",
+      "status": "PASS",
+      "evidence": "screenshot: main-desktop-1440.png",
+      "evidencePath": ""
+    },
+    {
+      "id": "RESP-1920",
+      "name": "Layout at 1920px (desktop)",
+      "method": "Headless Chrome setViewportSize, measure scrollWidth and overflowing elements, screenshot",
+      "expected": "No horizontal overflow, content fits viewport, nav toggle visible on mobile / full nav on desktop",
+      "actual": "scrollWidth=1920/1920, overflowEls=0, toggle=false, nav=true",
+      "status": "PASS",
+      "evidence": "screenshot: main-desktop-1920.png",
+      "evidencePath": ""
+    },
+    {
+      "id": "NAV-01",
+      "name": "Desktop navigation links work",
+      "method": "Chrome 1440px, click header Blog link",
+      "expected": "Navigates to /blog/ with 200 and correct heading",
+      "actual": "links=[Beranda, Kurir, Blog, FAQ, Tentang, Kontak], url=https://cekresiku.up.railway.app/blog/, h1=\"Blog Cek Resi dan Pengiriman Paket\"",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "NAV-02",
+      "name": "Mobile hamburger menu opens, closes with Escape, and navigates",
+      "method": "Chrome 390px, click toggle, check aria-expanded, press Escape, reopen, tap Kurir",
+      "expected": "Menu opens (class + aria-expanded=true + label Tutup menu), Escape closes, Kurir navigation works",
+      "actual": "beforeOpen=false, open={\"open\":true,\"expanded\":\"true\",\"label\":\"Tutup menu\",\"visible\":true}, closedByEsc=true, url=https://cekresiku.up.railway.app/kurir/",
+      "status": "PASS",
+      "evidence": "screenshot: main-mobile-menu-390.png",
+      "evidencePath": ""
+    },
+    {
+      "id": "TOUCH-01",
+      "name": "Touch interaction on mobile emulation",
+      "method": "Chrome mobile context (390px, hasTouch), tap menu button and submit tracking form by tap",
+      "expected": "Menu opens and form submits to test-stage card",
+      "actual": "menuOpen=true, cardTitle=\"Pelacakan langsung masih dalam tahap pengujian\", consoleErrors=0",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "FORM-01",
+      "name": "Courier dropdown lists all supported couriers",
+      "method": "Inspect select options on home form",
+      "expected": "Auto-detect + 11 couriers = 12 options",
+      "actual": "12 options: Deteksi otomatis, Lion Parcel, J&T Cargo, JNE, J&T Express, SiCepat Express, AnterAja, Ninja Xpress, SAP Express, SPX (Shopee Express), ID Express, Paxel",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "TRACK-01",
+      "name": "Valid resi + Lion Parcel shows test-stage card with official link",
+      "method": "Chrome: select Lion Parcel, enter 88LP12345678, click Lacak Paket",
+      "expected": "Card title \"Pelacakan langsung masih dalam tahap pengujian\", Indonesian explanation, resi + courier shown, official Lion Parcel link, no fake tracking result, no raw errors",
+      "actual": "title=\"Pelacakan langsung masih dalam tahap pengujian\"; link=\"Lacak resmi di Lion Parcel\" -> https://lionparcel.com/track; resultCards=0; text=\"Pelacakan langsung masih dalam tahap pengujianPelacakan langsung belum diaktifkan untuk publik karena izin penyedia dan uji resi nyata belum selesai. Gunakan tautan resmi kurir di bawah untu...\"",
+      "status": "PASS",
+      "evidence": "screenshot: main-test-stage-message.png",
+      "evidencePath": ""
+    },
+    {
+      "id": "FORM-02",
+      "name": "Every courier option submits and shows test-stage card with its official link",
+      "method": "Chrome: for each of 11 couriers, select it, enter valid-format resi, submit, inspect card",
+      "expected": "All 11 show \"Pelacakan langsung masih dalam tahap pengujian\", correct courier name, correct official link, no fake result, no raw errors",
+      "actual": "11/11 passed; lion: ok title=\"Pelacakan langsung masih dalam tahap pengujian\" link=https://lionparcel.com/track | jnt_cargo: ok title=\"Pelacakan langsung masih dalam tahap pengujian\" link=https://jtcargo.id/networkQuery | jne: ok title=\"Pelacakan langsung masih dalam tahap pengujian\" link=https://www.jne.co.id/tracking-package | jnt: ok title=\"Pelacakan langsung masih dalam tahap pengujian\" link=https://jet.co.id/track | sicepat: ok title=\"Pelacakan langsung masih dalam tahap pengujian\" link=https://www.sicepat.com/checkAwb | anteraja: ok title=\"Pelacakan langsung masih dalam tahap pengujian\" link=https://anteraja.id/tracking | ninja: ok title=\"Pelacakan langsung masih dalam tahap pengujian\" link=https://www.ninjaxpress.co/id-id/tracking | sap: ok title=\"Pelacakan langsung masih dalam tahap pengujian\" link=https://www.sapx.id/id/cek-awb | spx: ok title=\"Pelacakan langsung masih dalam tahap pengujian\" link=https://spx.co.id/track | idx: ok title=\"Pelacakan langsung masih dalam tahap pengujian\" link=https://idexpress.com/lacak-paket | paxel: ok title=\"Pelacakan langsung masih dalam tahap pengujian\" link=https://paxel.co/tracking",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "FORM-03",
+      "name": "Each courier page preselects its courier and shows official link",
+      "method": "Fetch all 11 /kurir/<slug>/ pages and check selected option + official URL",
+      "expected": "11/11 pages 200, correct selected courier, official link present",
+      "actual": "11/11 passed; lion-parcel:200/sel/official | jt-cargo:200/sel/official | jne:200/sel/official | jnt-express:200/sel/official | sicepat:200/sel/official | anteraja:200/sel/official | ninja-xpress:200/sel/official | sap-express:200/sel/official | spx:200/sel/official | id-express:200/sel/official | paxel:200/sel/official",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "VAL-01",
+      "name": "Empty resi rejected",
+      "method": "Chrome: enter value, submit; read inline error and check no API call",
+      "expected": "Inline Indonesian error: \"Masukkan nomor resi terlebih dahulu.\", result stays hidden, no request sent",
+      "actual": "hidden=false, text=\"Masukkan nomor resi terlebih dahulu.\", resultHidden=true, apiCalled=false",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "VAL-02",
+      "name": "Too short resi rejected",
+      "method": "Chrome: enter value, submit; read inline error and check no API call",
+      "expected": "Inline Indonesian error: \"Nomor resi harus 6–40 karakter berupa huruf, angka, atau tanda hubung, tanpa spasi.\", result stays hidden, no request sent",
+      "actual": "hidden=false, text=\"Nomor resi harus 6–40 karakter berupa huruf, angka, atau tanda hubung, tanpa spasi.\", resultHidden=true, apiCalled=false",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "VAL-03",
+      "name": "Special characters rejected",
+      "method": "Chrome: enter value, submit; read inline error and check no API call",
+      "expected": "Inline Indonesian error: \"Nomor resi harus 6–40 karakter berupa huruf, angka, atau tanda hubung, tanpa spasi.\", result stays hidden, no request sent",
+      "actual": "hidden=false, text=\"Nomor resi harus 6–40 karakter berupa huruf, angka, atau tanda hubung, tanpa spasi.\", resultHidden=true, apiCalled=false",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "VAL-04",
+      "name": "Internal spaces rejected",
+      "method": "Chrome: enter value, submit; read inline error and check no API call",
+      "expected": "Inline Indonesian error: \"Nomor resi harus 6–40 karakter berupa huruf, angka, atau tanda hubung, tanpa spasi.\", result stays hidden, no request sent",
+      "actual": "hidden=false, text=\"Nomor resi harus 6–40 karakter berupa huruf, angka, atau tanda hubung, tanpa spasi.\", resultHidden=true, apiCalled=false",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "VAL-05",
+      "name": "Only symbols rejected",
+      "method": "Chrome: enter value, submit; read inline error and check no API call",
+      "expected": "Inline Indonesian error: \"Nomor resi harus 6–40 karakter berupa huruf, angka, atau tanda hubung, tanpa spasi.\", result stays hidden, no request sent",
+      "actual": "hidden=false, text=\"Nomor resi harus 6–40 karakter berupa huruf, angka, atau tanda hubung, tanpa spasi.\", resultHidden=true, apiCalled=false",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "VAL-06",
+      "name": "Input field caps typing at 40 characters",
+      "method": "Chrome: maxlength attribute check; type 55 characters with keyboard",
+      "expected": "maxlength=40, value length is 40",
+      "actual": "maxlength=40, typedLength=40",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "VAL-07",
+      "name": "41-character resi rejected by validation logic",
+      "method": "Chrome: set value to 41 chars bypassing maxlength, submit",
+      "expected": "Inline format error shown, no API call",
+      "actual": "hidden=false, text=\"Nomor resi harus 6–40 karakter berupa huruf, angka, atau tanda hubung, tanpa spasi.\", apiCalled=false",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "TRACK-02",
+      "name": "Auto-detect courier + valid-format number shows test-stage card",
+      "method": "Chrome: keep 'Deteksi otomatis', enter 1234567890, submit",
+      "expected": "Test-stage card with \"Pelacakan langsung masih dalam tahap pengujian\", courier shown as Deteksi otomatis, link to courier list",
+      "actual": "title=\"Pelacakan langsung masih dalam tahap pengujian\", text=\"Pelacakan langsung masih dalam tahap pengujianPelacakan langsung belum diaktifkan untuk publik karena izin penyedia dan uji resi nyata belum selesai. Gunakan tautan resmi\"",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "UI-01",
+      "name": "Lowercase input uppercased, recent saved, copy, retry, and close result buttons work",
+      "method": "Chrome: submit jne1234567890, click Salin, Coba lagi, Tutup hasil; check recent list",
+      "expected": "Input becomes JNE1234567890, recent entry appears, toast 'Nomor resi disalin.', retry shows card, close hides section",
+      "actual": "{\"toastEl\":{\"hidden\":false,\"text\":\"Nomor resi disalin.\"},\"upperVal\":\"JNE1234567890\",\"recentVisible\":true,\"recentText\":\"Pencarian terakhir Hapus riwayat JNE1234567890JNESalin1234567890Deteksi otomatisSalinPX1234567890PaxelSalinIDX1234567890\",\"retryTitle\":\"Pelacakan langsung masih dalam tahap pengujian\",\"hiddenAfterClose\":true}",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "UI-02",
+      "name": "FAQ accordion opens on click",
+      "method": "Chrome: open /faq/, click first question summary",
+      "expected": "Details element toggles open",
+      "actual": "details=10, openAfterClick=1",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "IMG-01",
+      "name": "All images load in browser on home page",
+      "method": "Chrome: check every <img> complete and naturalWidth > 0",
+      "expected": "Every image loaded",
+      "actual": "[{\"src\":\"/assets/img/hero-logistics.jpg\",\"ok\":true,\"w\":1280}]",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "LANG-01",
+      "name": "Indonesian language and no technical error text on key pages and test-stage card",
+      "method": "Chrome: read visible text on 9 pages + result card; scan for raw error/technical strings",
+      "expected": "No English technical errors, raw codes, or stack traces; core Indonesian labels present",
+      "actual": "bad=none; coreLabels=true; card=\"Pelacakan langsung masih dalam tahap pengujian Pelacakan langsung belum diaktifkan untuk publik karena izin penyedia dan uji resi nyata belum selesai.\"",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "CONSOLE-01",
+      "name": "No browser console errors or failed network requests on Railway during Chrome tests",
+      "method": "Collect console 'error', pageerror, requestfailed, and HTTP >=400 responses across the Chrome session",
+      "expected": "0 console errors, 0 page errors, 0 failed requests, 0 unexpected HTTP errors (API test-stage call returns HTTP 200)",
+      "actual": "consoleErrors=0, pageErrors=0, failed=1, badResponses=0",
+      "status": "FAIL",
+      "evidence": "qa-report/results.json extra.consoleLog",
+      "evidencePath": ""
+    },
+    {
+      "id": "BROWSER-EDGE",
+      "name": "Microsoft Edge renders, responds at 390/1440px, and shows test-stage card",
+      "method": "Headless Edge (channel msedge): load home, check overflow at 390 and 1440, submit Lion sample",
+      "expected": "200 OK, no overflow, test-stage card, no console/page errors",
+      "actual": "status=200, title=\"Cek Resi Lion Parcel & J&T Cargo Online | CekResiKu\", 390 scrollWidth=390/390 overflow=0, 1440 overflow=0, card=\"Pelacakan langsung masih dalam tahap pengujian\", consoleErrors=0, pageErrors=0",
+      "status": "PASS",
+      "evidence": "screenshot: edge-main-test-stage.png",
+      "evidencePath": ""
+    },
+    {
+      "id": "BROWSER-FIREFOX",
+      "name": "Firefox renders, mobile menu works, no overflow at 390/1440px, and shows test-stage card",
+      "method": "Playwright Firefox: load home, open mobile menu, check overflow at 390 and 1440, submit J&T Cargo sample",
+      "expected": "200 OK, menu opens, no overflow, test-stage card with J&T Cargo link, no console/page errors",
+      "actual": "status=200, title=\"Cek Resi Lion Parcel & J&T Cargo Online | CekResiKu\", ff=162.0.1, menuOpen=true, 390 overflow=0/390, 1440 overflow=0, card=\"Pelacakan langsung masih dalam tahap pengujian\", link=https://jtcargo.id/networkQuery, consoleErrors=0, pageErrors=0",
+      "status": "PASS",
+      "evidence": "screenshots: firefox-main-1440.png, firefox-main-test-stage.png",
+      "evidencePath": ""
+    },
+    {
+      "id": "BK-02",
+      "name": "GitHub Pages backup opens without login in a fresh session",
+      "method": "New Chrome context, open https://moizzaid.github.io/",
+      "expected": "200 OK over HTTPS, CekResiKu title, lang=id, no login",
+      "actual": "status=200, url=https://moizzaid.github.io/, title=\"Cek Resi Lion Parcel & J&T Cargo Online | CekResiKu\", lang=id",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "PERF-BK",
+      "name": "GitHub Pages backup load performance",
+      "method": "Chrome Navigation + Resource Timing",
+      "expected": "DOMContentLoaded under 2.5s, transferred under 500 KB",
+      "actual": "DOMContentLoaded 972ms, load 976ms, 6 requests, 109 KB",
+      "status": "PASS",
+      "evidence": "{\"domContentLoadedMs\":972,\"loadMs\":976,\"transferBytes\":111253,\"requests\":6}",
+      "evidencePath": ""
+    },
+    {
+      "id": "BK-RESP-360",
+      "name": "Backup layout at 360px",
+      "method": "Chrome setViewportSize on GitHub Pages, check overflow, screenshot",
+      "expected": "No horizontal overflow, layout fits viewport",
+      "actual": "scrollWidth=360/360, overflowEls=0, toggle=true, nav=false",
+      "status": "PASS",
+      "evidence": "screenshot: backup-mobile-360.png",
+      "evidencePath": ""
+    },
+    {
+      "id": "BK-RESP-390",
+      "name": "Backup layout at 390px",
+      "method": "Chrome setViewportSize on GitHub Pages, check overflow, screenshot",
+      "expected": "No horizontal overflow, layout fits viewport",
+      "actual": "scrollWidth=390/390, overflowEls=0, toggle=true, nav=false",
+      "status": "PASS",
+      "evidence": "screenshot: backup-mobile-390.png",
+      "evidencePath": ""
+    },
+    {
+      "id": "BK-RESP-768",
+      "name": "Backup layout at 768px",
+      "method": "Chrome setViewportSize on GitHub Pages, check overflow, screenshot",
+      "expected": "No horizontal overflow, layout fits viewport",
+      "actual": "scrollWidth=768/768, overflowEls=0, toggle=true, nav=false",
+      "status": "PASS",
+      "evidence": "screenshot: backup-tablet-768.png",
+      "evidencePath": ""
+    },
+    {
+      "id": "BK-RESP-1024",
+      "name": "Backup layout at 1024px",
+      "method": "Chrome setViewportSize on GitHub Pages, check overflow, screenshot",
+      "expected": "No horizontal overflow, layout fits viewport",
+      "actual": "scrollWidth=1024/1024, overflowEls=0, toggle=false, nav=true",
+      "status": "PASS",
+      "evidence": "screenshot: backup-laptop-1024.png",
+      "evidencePath": ""
+    },
+    {
+      "id": "BK-RESP-1440",
+      "name": "Backup layout at 1440px",
+      "method": "Chrome setViewportSize on GitHub Pages, check overflow, screenshot",
+      "expected": "No horizontal overflow, layout fits viewport",
+      "actual": "scrollWidth=1440/1440, overflowEls=0, toggle=false, nav=true",
+      "status": "PASS",
+      "evidence": "screenshot: backup-desktop-1440.png",
+      "evidencePath": ""
+    },
+    {
+      "id": "BK-03",
+      "name": "Backup tracking form shows Indonesian test-stage message, not 404",
+      "method": "Chrome on GitHub Pages: select Lion Parcel, enter 88LP12345678, submit; inspect card and network",
+      "expected": "Card title \"Pelacakan langsung masih dalam tahap pengujian\", official Lion Parcel link, no fake result, no /api/track call, no failed request or console error",
+      "actual": "menuOpen=true; title=\"Pelacakan langsung masih dalam tahap pengujian\"; link=https://lionparcel.com/track; resultCards=0; apiRequests=0; consoleErrors=0; badResponses=0; text=\"Pelacakan langsung masih dalam tahap pengujianPelacakan langsung belum diaktifkan untuk publik karena izin penyedia dan uji resi nyata belum selesai. Gunakan tautan resmi kurir di ...\"",
+      "status": "PASS",
+      "evidence": "screenshot: backup-test-stage-message.png",
+      "evidencePath": ""
+    },
+    {
+      "id": "BK-04",
+      "name": "Backup form works for all 11 couriers without backend",
+      "method": "Chrome on GitHub Pages: loop all courier options, submit valid-format resi, check card + official link",
+      "expected": "11/11 test-stage cards with correct official link, no API calls",
+      "actual": "11/11 passed; total /api/track calls=0",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    },
+    {
+      "id": "BK-FF",
+      "name": "Backup works in Firefox at mobile width",
+      "method": "Playwright Firefox 390px on GitHub Pages: load, submit Lion sample",
+      "expected": "200 OK, no overflow, test-stage card, no console errors",
+      "actual": "status=200, overflow=0, card=\"Pelacakan langsung masih dalam tahap pengujian\", consoleErrors=0",
+      "status": "PASS",
+      "evidence": "qa-report/results.json",
+      "evidencePath": ""
+    }
+  ],
+  "extra": {
+    "consoleLog": {
+      "chromeMain": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failed": [
+          "GET https://cekresiku.up.railway.app/assets/img/favicon.svg net::ERR_ABORTED"
+        ],
+        "badResponses": [],
+        "apiRequests": [
+          "200 https://cekresiku.up.railway.app/api/track?resi=88LP12345678&courier=lion",
+          "200 https://cekresiku.up.railway.app/api/track?resi=200123456789&courier=jnt_cargo",
+          "200 https://cekresiku.up.railway.app/api/track?resi=JNE1234567890&courier=jne",
+          "200 https://cekresiku.up.railway.app/api/track?resi=JT1234567890&courier=jnt",
+          "200 https://cekresiku.up.railway.app/api/track?resi=SC1234567890&courier=sicepat"
+        ]
+      },
+      "firefox": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failed": [],
+        "badResponses": []
+      },
+      "chromeBackup": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "failed": [],
+        "badResponses": []
+      }
+    },
+    "links": {
+      "external": {
+        "lion": {
+          "url": "https://lionparcel.com/track",
+          "status": 200,
+          "final": "https://lionparcel.com/track",
+          "title": "Lion Parcel Jasa Pengiriman Paket Kecil dan Besar yang Bisa COD Ongkir"
+        },
+        "jnt_cargo": {
+          "url": "https://jtcargo.id/networkQuery",
+          "status": 200,
+          "final": "https://jtcargo.id/networkQuery",
+          "title": "J&T Cargo - Paket Besar, Cari J&T Cargo"
+        },
+        "jne": {
+          "url": "https://www.jne.co.id/tracking-package",
+          "status": 200,
+          "final": "https://www.jne.co.id/tracking-package",
+          "title": "JNE Menyambung Kebahagiaan Dari Generasi ke Generasi"
+        },
+        "jnt": {
+          "url": "https://jet.co.id/track",
+          "status": 200,
+          "final": "https://jet.co.id/track",
+          "title": "Trace & Track-J&T Express Indonesia"
+        },
+        "sicepat": {
+          "url": "https://www.sicepat.com/checkAwb",
+          "status": 200,
+          "final": "https://www.sicepat.com/#checkAwb",
+          "title": "SiCepat | Layanan Kirim Paket Ekspres No.1 di Indonesia"
+        },
+        "anteraja": {
+          "url": "https://anteraja.id/tracking",
+          "status": 403,
+          "final": "https://anteraja.id/tracking",
+          "title": "Access Denied"
+        },
+        "ninja": {
+          "url": "https://www.ninjaxpress.co/id-id/tracking",
+          "status": 200,
+          "final": "https://www.ninjaxpress.co/id-id/tracking",
+          "title": "Cek Resi dan Lacak Pengiriman | Ninja Xpress Indonesia"
+        },
+        "sap": {
+          "url": "https://www.sapx.id/id/cek-awb",
+          "status": 200,
+          "final": "https://www.sapx.id/id/cek-awb",
+          "title": "Cek Resi, Tracking, dan Lacak Paket SAPX"
+        },
+        "spx": {
+          "url": "https://spx.co.id/track",
+          "status": 200,
+          "final": "https://spx.co.id/track",
+          "title": "SPX Express Courier, Delivery and Tracking | SPX Indonesia"
+        },
+        "idx": {
+          "url": "https://idexpress.com/lacak-paket",
+          "status": 200,
+          "final": "https://idexpress.com/lacak-paket",
+          "title": "Lacak paket anda - ID Express"
+        },
+        "paxel": {
+          "url": "https://paxel.co/tracking",
+          "status": 403,
+          "final": "https://paxel.co/tracking",
+          "title": "Tunggu sebentar..."
+        }
+      }
+    },
+    "perf": {
+      "railwayCold": {
+        "ttfbMs": 567,
+        "domContentLoadedMs": 1112,
+        "loadMs": 1417,
+        "transferBytes": 110186,
+        "requests": 5
+      },
+      "railway": {
+        "ttfbMs": 374,
+        "domContentLoadedMs": 449,
+        "loadMs": 493,
+        "transferBytes": 300,
+        "encodedBytes": 108978,
+        "requests": 6,
+        "resources": [
+          {
+            "name": "fonts/plus-jakarta-sans-latin.woff2",
+            "kb": 0,
+            "ms": 0
+          },
+          {
+            "name": "assets/styles.css?v=fdb84043a5",
+            "kb": 0,
+            "ms": 0
+          },
+          {
+            "name": "assets/app.js?v=fdb84043a5",
+            "kb": 0,
+            "ms": 0
+          },
+          {
+            "name": "img/hero-logistics.jpg",
+            "kb": 0,
+            "ms": 0
+          },
+          {
+            "name": "img/favicon.svg",
+            "kb": 0,
+            "ms": 2
+          }
+        ]
+      },
+      "apiRequestsSample": [
+        "200 https://cekresiku.up.railway.app/api/track?resi=88LP12345678&courier=lion",
+        "200 https://cekresiku.up.railway.app/api/track?resi=200123456789&courier=jnt_cargo",
+        "200 https://cekresiku.up.railway.app/api/track?resi=JNE1234567890&courier=jne"
+      ],
+      "githubPages": {
+        "domContentLoadedMs": 972,
+        "loadMs": 976,
+        "transferBytes": 111253,
+        "requests": 6
+      }
+    },
+    "versions": {
+      "chrome": "159.0.8154.110",
+      "edge": "159.0.4402.55",
+      "firefox": "162.0.1"
+    },
+    "crawl": {
+      "railway": {
+        "pages": 28,
+        "titles": 28,
+        "h1ok": 28,
+        "langId": 28,
+        "canonicalOk": 28,
+        "internalChecked": 0,
+        "assetsChecked": 5,
+        "problems": []
+      },
+      "github-pages": {
+        "pages": 28,
+        "titles": 28,
+        "h1ok": 28,
+        "langId": 28,
+        "canonicalOk": 28,
+        "internalChecked": 0,
+        "assetsChecked": 5,
+        "problems": []
+      }
+    },
+    "summary": {
+      "total": 47,
+      "pass": 45,
+      "fail": 1,
+      "notTested": 1
+    }
+  }
+}

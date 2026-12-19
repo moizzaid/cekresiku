@@ -1,0 +1,68 @@
+{
+  "lion": {
+    "url": "https://lionparcel.com/track",
+    "status": 200,
+    "final": "https://lionparcel.com/track",
+    "title": "Lion Parcel Jasa Pengiriman Paket Kecil dan Besar yang Bisa COD Ongkir"
+  },
+  "jnt_cargo": {
+    "url": "https://jtcargo.id/networkQuery",
+    "status": 200,
+    "final": "https://jtcargo.id/networkQuery",
+    "title": "J&T Cargo - Paket Besar, Cari J&T Cargo"
+  },
+  "jne": {
+    "url": "https://www.jne.co.id/tracking-package",
+    "status": 200,
+    "final": "https://www.jne.co.id/tracking-package",
+    "title": "JNE Menyambung Kebahagiaan Dari Generasi ke Generasi"
+  },
+  "jnt": {
+    "url": "https://jet.co.id/track",
+    "status": 200,
+    "final": "https://jet.co.id/track",
+    "title": "Trace & Track-J&T Express Indonesia"
+  },
+  "sicepat": {
+    "url": "https://www.sicepat.com/checkAwb",
+    "status": 200,
+    "final": "https://www.sicepat.com/#checkAwb",
+    "title": "SiCepat | Layanan Kirim Paket Ekspres No.1 di Indonesia"
+  },
+  "anteraja": {
+    "url": "https://anteraja.id/tracking",
+    "status": 403,
+    "final": "https://anteraja.id/tracking",
+    "title": "Access Denied"
+  },
+  "ninja": {
+    "url": "https://www.ninjaxpress.co/id-id/tracking",
+    "status": 200,
+    "final": "https://www.ninjaxpress.co/id-id/tracking",
+    "title": "Cek Resi dan Lacak Pengiriman | Ninja Xpress Indonesia"
+  },
+  "sap": {
+    "url": "https://www.sapx.id/id/cek-awb",
+    "status": 200,
+    "final": "https://www.sapx.id/id/cek-awb",
+    "title": "Cek Resi, Tracking, dan Lacak Paket SAPX"
+  },
+  "spx": {
+    "url": "https://spx.co.id/track",
+    "status": 200,
+    "final": "https://spx.co.id/track",
+    "title": "SPX Express Courier, Delivery and Tracking | SPX Indonesia"
+  },
+  "idx": {
+    "url": "https://idexpress.com/lacak-paket",
+    "status": 200,
+    "final": "https://idexpress.com/lacak-paket",
+    "title": "Lacak paket anda - ID Express"
+  },
+  "paxel": {
+    "url": "https://paxel.co/tracking",
+    "status": 403,
+    "final": "https://paxel.co/tracking",
+    "title": "Tunggu sebentar..."
+  }
+}

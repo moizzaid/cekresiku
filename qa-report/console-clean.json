@@ -1,0 +1,22 @@
+{
+  "railway": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": [],
+    "badResponses": [],
+    "api": [
+      "200 https://cekresiku.up.railway.app/api/track?resi=88LP12345678&courier=lion",
+      "200 https://cekresiku.up.railway.app/api/track?resi=JNE1234567890&courier=jne",
+      "200 https://cekresiku.up.railway.app/api/track?resi=200123456789&courier=jnt_cargo"
+    ],
+    "jntLink": "https://jet.co.id/track"
+  },
+  "githubPages": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failed": [],
+    "badResponses": [],
+    "api": [],
+    "cardTitle": "Pelacakan langsung masih dalam tahap pengujian"
+  }
+}
