@@ -42,6 +42,7 @@ const MIME_TYPES = {
 };
 
 const SECURITY_HEADERS = {
+  "strict-transport-security": "max-age=31536000",
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",
   "x-frame-options": "DENY",
