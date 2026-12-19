@@ -203,7 +203,7 @@ export const COURIERS = [
         a: "Periksa kembali penulisan nomor dan pastikan tidak ada spasi berlebih. Bila tetap gagal, hubungi penjual atau layanan resmi J&T Express.",
       },
     ],
-    officialUrl: "https://www.jet.co.id/tracking",
+    officialUrl: "https://jet.co.id/track",
     officialLabel: "Lacak resmi di J&T Express",
   },
   {
