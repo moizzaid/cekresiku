@@ -8,7 +8,7 @@ import fsp from "node:fs/promises";
 import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { trackResi, configuredProviders } from "./track.mjs";
+import { trackResi, configuredProviders, COURIERS, RESI_PATTERN } from "./track.mjs";
 
 try {
   process.loadEnvFile();
@@ -213,6 +213,23 @@ export function createServer() {
         if (req.method !== "GET") {
           return sendJson(res, 405, { ok: false, error: { code: "METHOD_NOT_ALLOWED", message: "Use GET /api/track." } }, { allow: "GET" });
         }
+        const resi = (url.searchParams.get("resi") ?? "").trim();
+        const courier = (url.searchParams.get("courier") ?? "").trim().toLowerCase();
+        if (!RESI_PATTERN.test(resi.toUpperCase())) {
+          return sendJson(res, 400, {
+            ok: false,
+            error: { code: "INVALID_RESI", message: "Parameter resi must be 6-40 letters, digits, or hyphens." },
+          });
+        }
+        if (courier && !(courier in COURIERS)) {
+          return sendJson(res, 400, {
+            ok: false,
+            error: {
+              code: "INVALID_COURIER",
+              message: `Parameter courier must be one of: ${Object.keys(COURIERS).join(", ")}, or omit it.`,
+            },
+          });
+        }
         // Public live tracking stays off until provider permission and real tests are confirmed.
         if (String(process.env.TRACKING_ENABLED ?? "true").trim().toLowerCase() === "false") {
           // Expected test-stage state, not a server failure. HTTP 200 keeps the browser console clean.
@@ -225,8 +242,8 @@ export function createServer() {
           });
         }
         const out = await trackResi({
-          resi: url.searchParams.get("resi") ?? "",
-          courier: url.searchParams.get("courier") ?? undefined,
+          resi,
+          courier: courier || undefined,
         });
 
         if (!out.ok) return sendJson(res, out.status || 502, out);
